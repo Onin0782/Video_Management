@@ -30,6 +30,13 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Video_Main));
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
+            this.Video_Rental_T = new System.Windows.Forms.ToolStripButton();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.Video_Info_T = new System.Windows.Forms.ToolStripButton();
+            this.Video_User_T = new System.Windows.Forms.ToolStripButton();
+            this.Video_View_Info_T = new System.Windows.Forms.ToolStripButton();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.Setting_T = new System.Windows.Forms.ToolStripButton();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.File = new System.Windows.Forms.ToolStripMenuItem();
             this.Close = new System.Windows.Forms.ToolStripMenuItem();
@@ -42,13 +49,6 @@
             this.Video_Setting_Excel = new System.Windows.Forms.ToolStripMenuItem();
             this.Video_Rental_Setting = new System.Windows.Forms.ToolStripMenuItem();
             this.Help = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripButton2 = new System.Windows.Forms.ToolStripButton();
-            this.toolStripButton3 = new System.Windows.Forms.ToolStripButton();
-            this.toolStripButton4 = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripButton5 = new System.Windows.Forms.ToolStripButton();
             this.toolStrip1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -57,18 +57,78 @@
             // 
             this.toolStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripButton1,
+            this.Video_Rental_T,
             this.toolStripSeparator1,
-            this.toolStripButton2,
-            this.toolStripButton3,
-            this.toolStripButton4,
+            this.Video_Info_T,
+            this.Video_User_T,
+            this.Video_View_Info_T,
             this.toolStripSeparator2,
-            this.toolStripButton5});
+            this.Setting_T});
             this.toolStrip1.Location = new System.Drawing.Point(0, 24);
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(800, 54);
+            this.toolStrip1.Size = new System.Drawing.Size(1217, 54);
             this.toolStrip1.TabIndex = 0;
             this.toolStrip1.Text = "toolStrip1";
+            // 
+            // Video_Rental_T
+            // 
+            this.Video_Rental_T.Image = ((System.Drawing.Image)(resources.GetObject("Video_Rental_T.Image")));
+            this.Video_Rental_T.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.Video_Rental_T.Name = "Video_Rental_T";
+            this.Video_Rental_T.Size = new System.Drawing.Size(64, 51);
+            this.Video_Rental_T.Text = "대여/반납";
+            this.Video_Rental_T.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.Video_Rental_T.Click += new System.EventHandler(this.Video_Rental_T_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(6, 54);
+            // 
+            // Video_Info_T
+            // 
+            this.Video_Info_T.Image = ((System.Drawing.Image)(resources.GetObject("Video_Info_T.Image")));
+            this.Video_Info_T.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.Video_Info_T.Name = "Video_Info_T";
+            this.Video_Info_T.Size = new System.Drawing.Size(71, 51);
+            this.Video_Info_T.Text = "비디오관리";
+            this.Video_Info_T.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.Video_Info_T.Click += new System.EventHandler(this.Video_Info_T_Click);
+            // 
+            // Video_User_T
+            // 
+            this.Video_User_T.Image = ((System.Drawing.Image)(resources.GetObject("Video_User_T.Image")));
+            this.Video_User_T.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.Video_User_T.Name = "Video_User_T";
+            this.Video_User_T.Size = new System.Drawing.Size(59, 51);
+            this.Video_User_T.Text = "고객관리";
+            this.Video_User_T.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.Video_User_T.Click += new System.EventHandler(this.Video_User_T_Click);
+            // 
+            // Video_View_Info_T
+            // 
+            this.Video_View_Info_T.Image = ((System.Drawing.Image)(resources.GetObject("Video_View_Info_T.Image")));
+            this.Video_View_Info_T.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.Video_View_Info_T.Name = "Video_View_Info_T";
+            this.Video_View_Info_T.Size = new System.Drawing.Size(59, 51);
+            this.Video_View_Info_T.Text = "정보조회";
+            this.Video_View_Info_T.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.Video_View_Info_T.Click += new System.EventHandler(this.Video_View_Info_T_Click);
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(6, 54);
+            // 
+            // Setting_T
+            // 
+            this.Setting_T.Image = ((System.Drawing.Image)(resources.GetObject("Setting_T.Image")));
+            this.Setting_T.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.Setting_T.Name = "Setting_T";
+            this.Setting_T.Size = new System.Drawing.Size(59, 51);
+            this.Setting_T.Text = "환경설정";
+            this.Setting_T.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.Setting_T.Click += new System.EventHandler(this.Setting_T_Click);
             // 
             // menuStrip1
             // 
@@ -82,7 +142,7 @@
             this.Help});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(800, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1217, 24);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -98,38 +158,44 @@
             // Close
             // 
             this.Close.Name = "Close";
-            this.Close.Size = new System.Drawing.Size(180, 22);
+            this.Close.Size = new System.Drawing.Size(122, 22);
             this.Close.Text = "닫기";
+            this.Close.Click += new System.EventHandler(this.Close_Click);
             // 
             // All_Close
             // 
             this.All_Close.Name = "All_Close";
-            this.All_Close.Size = new System.Drawing.Size(180, 22);
+            this.All_Close.Size = new System.Drawing.Size(122, 22);
             this.All_Close.Text = "모두닫기";
+            this.All_Close.Click += new System.EventHandler(this.All_Close_Click);
             // 
             // Video_Info
             // 
             this.Video_Info.Name = "Video_Info";
             this.Video_Info.Size = new System.Drawing.Size(107, 20);
             this.Video_Info.Text = "비디오 정보관리";
+            this.Video_Info.Click += new System.EventHandler(this.Video_Info_Click);
             // 
             // Video_Rental
             // 
             this.Video_Rental.Name = "Video_Rental";
             this.Video_Rental.Size = new System.Drawing.Size(107, 20);
             this.Video_Rental.Text = "비디오 대여관리";
+            this.Video_Rental.Click += new System.EventHandler(this.Video_Rental_Click);
             // 
             // Video_User
             // 
             this.Video_User.Name = "Video_User";
             this.Video_User.Size = new System.Drawing.Size(71, 20);
             this.Video_User.Text = "고객 관리";
+            this.Video_User.Click += new System.EventHandler(this.Video_User_Click);
             // 
             // Video_View_Info
             // 
             this.Video_View_Info.Name = "Video_View_Info";
             this.Video_View_Info.Size = new System.Drawing.Size(71, 20);
             this.Video_View_Info.Text = "정보 조회";
+            this.Video_View_Info.Click += new System.EventHandler(this.Video_View_Info_Click);
             // 
             // Setting
             // 
@@ -145,79 +211,27 @@
             this.Video_Setting_Excel.Name = "Video_Setting_Excel";
             this.Video_Setting_Excel.Size = new System.Drawing.Size(180, 22);
             this.Video_Setting_Excel.Text = "비디오 정보";
+            this.Video_Setting_Excel.Click += new System.EventHandler(this.Video_Setting_Excel_Click);
             // 
             // Video_Rental_Setting
             // 
             this.Video_Rental_Setting.Name = "Video_Rental_Setting";
             this.Video_Rental_Setting.Size = new System.Drawing.Size(180, 22);
             this.Video_Rental_Setting.Text = "비디오 대여 설정";
+            this.Video_Rental_Setting.Click += new System.EventHandler(this.Video_Rental_Setting_Click);
             // 
             // Help
             // 
             this.Help.Name = "Help";
             this.Help.Size = new System.Drawing.Size(55, 20);
             this.Help.Text = "도움말";
-            // 
-            // toolStripButton1
-            // 
-            this.toolStripButton1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton1.Image")));
-            this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton1.Name = "toolStripButton1";
-            this.toolStripButton1.Size = new System.Drawing.Size(64, 51);
-            this.toolStripButton1.Text = "대여/반납";
-            this.toolStripButton1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            // 
-            // toolStripSeparator1
-            // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(6, 54);
-            // 
-            // toolStripButton2
-            // 
-            this.toolStripButton2.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton2.Image")));
-            this.toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton2.Name = "toolStripButton2";
-            this.toolStripButton2.Size = new System.Drawing.Size(71, 51);
-            this.toolStripButton2.Text = "비디오관리";
-            this.toolStripButton2.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            // 
-            // toolStripButton3
-            // 
-            this.toolStripButton3.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton3.Image")));
-            this.toolStripButton3.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton3.Name = "toolStripButton3";
-            this.toolStripButton3.Size = new System.Drawing.Size(59, 51);
-            this.toolStripButton3.Text = "고객관리";
-            this.toolStripButton3.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            // 
-            // toolStripButton4
-            // 
-            this.toolStripButton4.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton4.Image")));
-            this.toolStripButton4.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton4.Name = "toolStripButton4";
-            this.toolStripButton4.Size = new System.Drawing.Size(59, 51);
-            this.toolStripButton4.Text = "정보조회";
-            this.toolStripButton4.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            // 
-            // toolStripSeparator2
-            // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(6, 54);
-            // 
-            // toolStripButton5
-            // 
-            this.toolStripButton5.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton5.Image")));
-            this.toolStripButton5.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton5.Name = "toolStripButton5";
-            this.toolStripButton5.Size = new System.Drawing.Size(59, 51);
-            this.toolStripButton5.Text = "환경설정";
-            this.toolStripButton5.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.Help.Click += new System.EventHandler(this.Help_Click);
             // 
             // Video_Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 528);
+            this.ClientSize = new System.Drawing.Size(1217, 742);
             this.Controls.Add(this.toolStrip1);
             this.Controls.Add(this.menuStrip1);
             this.IsMdiContainer = true;
@@ -248,13 +262,13 @@
         private System.Windows.Forms.ToolStripMenuItem Video_Setting_Excel;
         private System.Windows.Forms.ToolStripMenuItem Video_Rental_Setting;
         private System.Windows.Forms.ToolStripMenuItem Help;
-        private System.Windows.Forms.ToolStripButton toolStripButton1;
+        private System.Windows.Forms.ToolStripButton Video_Rental_T;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private System.Windows.Forms.ToolStripButton toolStripButton2;
-        private System.Windows.Forms.ToolStripButton toolStripButton3;
-        private System.Windows.Forms.ToolStripButton toolStripButton4;
+        private System.Windows.Forms.ToolStripButton Video_Info_T;
+        private System.Windows.Forms.ToolStripButton Video_User_T;
+        private System.Windows.Forms.ToolStripButton Video_View_Info_T;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-        private System.Windows.Forms.ToolStripButton toolStripButton5;
+        private System.Windows.Forms.ToolStripButton Setting_T;
     }
 }
 

@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Video_Management
 {
-    public partial class Video_Setting_Exel : Form
+    public partial class Video_Setting_Excel : Form
     {
-        public Video_Setting_Exel()
+        public Video_Setting_Excel()
         {
             InitializeComponent();
         }

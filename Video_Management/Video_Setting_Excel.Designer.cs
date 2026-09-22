@@ -1,6 +1,6 @@
 ﻿namespace Video_Management
 {
-    partial class Video_Setting_Exel
+    partial class Video_Setting_Excel
     {
         /// <summary>
         /// Required designer variable.

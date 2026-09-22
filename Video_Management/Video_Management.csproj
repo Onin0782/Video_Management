@@ -72,11 +72,11 @@
     <Compile Include="Video_Rental_Setting.Designer.cs">
       <DependentUpon>Video_Rental_Setting.cs</DependentUpon>
     </Compile>
-    <Compile Include="Video_Setting_Exel.cs">
+    <Compile Include="Video_Setting_Excel.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Video_Setting_Exel.Designer.cs">
-      <DependentUpon>Video_Setting_Exel.cs</DependentUpon>
+    <Compile Include="Video_Setting_Excel.Designer.cs">
+      <DependentUpon>Video_Setting_Excel.cs</DependentUpon>
     </Compile>
     <Compile Include="Video_User.cs">
       <SubType>Form</SubType>
@@ -111,8 +111,8 @@
     <EmbeddedResource Include="Video_Rental_Setting.resx">
       <DependentUpon>Video_Rental_Setting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Video_Setting_Exel.resx">
-      <DependentUpon>Video_Setting_Exel.cs</DependentUpon>
+    <EmbeddedResource Include="Video_Setting_Excel.resx">
+      <DependentUpon>Video_Setting_Excel.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Video_User.resx">
       <DependentUpon>Video_User.cs</DependentUpon>
