@@ -1,11 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace Video_Management
@@ -15,16 +10,351 @@ namespace Video_Management
         public Video_View_Info()
         {
             InitializeComponent();
+
+            // 이벤트 중복 방지 후 다시 연결
+            this.Load -= Video_View_Load;
+            this.Load += Video_View_Load;
+
+            BTN_Search.Click -= BTN_Search_Click;
+            BTN_Search.Click += BTN_Search_Click;
+
+            BTN_Exit.Click -= BTN_Exit_Click;
+            BTN_Exit.Click += BTN_Exit_Click;
         }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
 
+        // =====================================================
+        // 폼 로드
+        // =====================================================
+        private void Video_View_Load(
+            object sender,
+            EventArgs e)
+        {
+            LoadGenre();
+            LoadCustomerStatus();
+
+            // 기본 선택
+            RB_VideoRank.Checked = true;
+
+
+            // 그리드 설정
+            DGV_View.ReadOnly = true;
+            DGV_View.AllowUserToAddRows = false;
+            DGV_View.AllowUserToDeleteRows = false;
+
+            DGV_View.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            DGV_View.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
 
+        // =====================================================
+        // 장르 ComboBox
+        // =====================================================
+        private void LoadGenre()
+        {
+            try
+            {
+                DataTable table =
+                    DB.GetTable(
+                        "usp_Video_SelectAll"
+                    );
+
+
+                CB_Genre.Items.Clear();
+
+                CB_Genre.Items.Add("전체");
+
+
+                foreach (DataRow row
+                    in table.Rows)
+                {
+                    string genre =
+                        row["VideoGenre"]
+                        .ToString();
+
+
+                    // 중복 장르 방지
+                    if (!CB_Genre.Items.Contains(genre))
+                    {
+                        CB_Genre.Items.Add(
+                            genre
+                        );
+                    }
+                }
+
+
+                if (CB_Genre.Items.Count > 0)
+                {
+                    CB_Genre.SelectedIndex = 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "장르 조회 오류\n\n" +
+                    ex.Message
+                );
+            }
+        }
+
+
+        // =====================================================
+        // 고객 신분 ComboBox
+        // =====================================================
+        private void LoadCustomerStatus()
+        {
+            try
+            {
+                DataTable table =
+                    DB.GetTable(
+                        "usp_Customer_SelectAll"
+                    );
+
+
+                CB_CustomerStatus.Items.Clear();
+
+                CB_CustomerStatus.Items.Add("전체");
+
+
+                foreach (DataRow row
+                    in table.Rows)
+                {
+                    string status =
+                        row["CustomerStatus"]
+                        .ToString();
+
+
+                    // 중복 방지
+                    if (!CB_CustomerStatus.Items.Contains(
+                        status))
+                    {
+                        CB_CustomerStatus.Items.Add(
+                            status
+                        );
+                    }
+                }
+
+
+                if (CB_CustomerStatus.Items.Count > 0)
+                {
+                    CB_CustomerStatus.SelectedIndex = 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "고객 신분 조회 오류\n\n" +
+                    ex.Message
+                );
+            }
+        }
+
+
+        // =====================================================
+        // 검색 버튼
+        // =====================================================
+        private void BTN_Search_Click(
+            object sender,
+            EventArgs e)
+        {
+            try
+            {
+                // ---------------------------------------------
+                // 비디오 대여 순위
+                // ---------------------------------------------
+                if (RB_VideoRank.Checked)
+                {
+                    LoadVideoRanking();
+                }
+
+
+                // ---------------------------------------------
+                // 현재 대여중인 비디오
+                // ---------------------------------------------
+                else if (RB_RentingVideo.Checked)
+                {
+                    LoadCurrentRental();
+                }
+
+
+                // ---------------------------------------------
+                // 고객 대여 순위
+                // ---------------------------------------------
+                else if (RB_CustomerRank.Checked)
+                {
+                    LoadCustomerRanking();
+                }
+
+
+                else
+                {
+                    MessageBox.Show(
+                        "조회 항목을 선택해주세요."
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "조회 오류\n\n" +
+                    ex.Message
+                );
+            }
+        }
+
+
+        // =====================================================
+        // 비디오 대여 순위
+        // usp_Rental_VideoRanking
+        // =====================================================
+        private void LoadVideoRanking()
+        {
+            string genre =
+                CB_Genre.Text;
+
+
+            if (string.IsNullOrWhiteSpace(genre))
+            {
+                genre = "전체";
+            }
+
+
+            DataTable table =
+                DB.GetTable(
+                    "usp_Rental_VideoRanking",
+
+                    new SqlParameter(
+                        "@Genre",
+                        SqlDbType.NVarChar,
+                        50)
+                    {
+                        Value = genre
+                    }
+                );
+
+
+            DGV_View.AutoGenerateColumns = true;
+
+            DGV_View.DataSource =
+                null;
+
+            DGV_View.DataSource =
+                table;
+        }
+
+
+        // =====================================================
+        // 현재 대여중인 비디오
+        // usp_Rental_Current
+        // =====================================================
+        private void LoadCurrentRental()
+        {
+            string genre =
+                CB_Genre.Text;
+
+
+            string customerStatus =
+                CB_CustomerStatus.Text;
+
+
+            if (string.IsNullOrWhiteSpace(genre))
+            {
+                genre = "전체";
+            }
+
+
+            if (string.IsNullOrWhiteSpace(
+                customerStatus))
+            {
+                customerStatus = "전체";
+            }
+
+
+            DataTable table =
+                DB.GetTable(
+                    "usp_Rental_Current",
+
+                    new SqlParameter(
+                        "@Genre",
+                        SqlDbType.NVarChar,
+                        50)
+                    {
+                        Value = genre
+                    },
+
+                    new SqlParameter(
+                        "@CustomerStatus",
+                        SqlDbType.NVarChar,
+                        20)
+                    {
+                        Value = customerStatus
+                    }
+                );
+
+
+            DGV_View.AutoGenerateColumns = true;
+
+            DGV_View.DataSource =
+                null;
+
+            DGV_View.DataSource =
+                table;
+        }
+
+
+        // =====================================================
+        // 고객 대여 순위
+        // usp_Rental_CustomerRanking
+        // =====================================================
+        private void LoadCustomerRanking()
+        {
+            string customerStatus =
+                CB_CustomerStatus.Text;
+
+
+            if (string.IsNullOrWhiteSpace(
+                customerStatus))
+            {
+                customerStatus = "전체";
+            }
+
+
+            DataTable table =
+                DB.GetTable(
+                    "usp_Rental_CustomerRanking",
+
+                    new SqlParameter(
+                        "@CustomerStatus",
+                        SqlDbType.NVarChar,
+                        20)
+                    {
+                        Value =
+                            customerStatus
+                    }
+                );
+
+
+            DGV_View.AutoGenerateColumns = true;
+
+            DGV_View.DataSource =
+                null;
+
+            DGV_View.DataSource =
+                table;
+        }
+
+
+        // =====================================================
+        // 나가기
+        // =====================================================
+        private void BTN_Exit_Click(
+            object sender,
+            EventArgs e)
+        {
+            Close();
         }
     }
 }

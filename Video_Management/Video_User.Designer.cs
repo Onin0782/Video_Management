@@ -33,15 +33,20 @@
             this.BTN_Delete = new System.Windows.Forms.Button();
             this.BTN_Save = new System.Windows.Forms.Button();
             this.BTN_Add = new System.Windows.Forms.Button();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lb_Usercount = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.TXT_VideoCode = new System.Windows.Forms.TextBox();
-            this.TXT_VideoDistributor = new System.Windows.Forms.TextBox();
-            this.TXT_VideoSupervision = new System.Windows.Forms.TextBox();
-            this.TXT_VideoActor = new System.Windows.Forms.TextBox();
-            this.TXT_VideoGenre = new System.Windows.Forms.TextBox();
-            this.TXT_VideoTitle = new System.Windows.Forms.TextBox();
+            this.TXT_PostalCode = new System.Windows.Forms.TextBox();
+            this.TXT_Address = new System.Windows.Forms.TextBox();
+            this.TXT_Mobile = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.TXT_CustomerCode = new System.Windows.Forms.TextBox();
+            this.TXT_homePhone = new System.Windows.Forms.TextBox();
+            this.TXT_CustomerStatus = new System.Windows.Forms.TextBox();
+            this.TXT_Gender = new System.Windows.Forms.TextBox();
+            this.TXT_ResidentNumber = new System.Windows.Forms.TextBox();
+            this.TXT_CustomerName = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
@@ -49,8 +54,7 @@
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.CB_VideoRelease = new System.Windows.Forms.ComboBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.DGV_User = new System.Windows.Forms.DataGridView();
             this.VideoCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.VideoGenre = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.VideoTitle = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -59,12 +63,9 @@
             this.VideoDistributor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.VideoRelease = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.우편번호 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGV_User)).BeginInit();
             this.SuspendLayout();
             // 
             // BTN_Exit
@@ -75,6 +76,7 @@
             this.BTN_Exit.TabIndex = 18;
             this.BTN_Exit.Text = "나가기";
             this.BTN_Exit.UseVisualStyleBackColor = true;
+            this.BTN_Exit.Click += new System.EventHandler(this.BTN_Exit_Click);
             // 
             // BTN_Cancel
             // 
@@ -84,6 +86,7 @@
             this.BTN_Cancel.TabIndex = 17;
             this.BTN_Cancel.Text = "취소";
             this.BTN_Cancel.UseVisualStyleBackColor = true;
+            this.BTN_Cancel.Click += new System.EventHandler(this.BTN_Cancel_Click);
             // 
             // BTN_Delete
             // 
@@ -93,6 +96,7 @@
             this.BTN_Delete.TabIndex = 16;
             this.BTN_Delete.Text = "삭제";
             this.BTN_Delete.UseVisualStyleBackColor = true;
+            this.BTN_Delete.Click += new System.EventHandler(this.BTN_Delete_Click);
             // 
             // BTN_Save
             // 
@@ -102,6 +106,7 @@
             this.BTN_Save.TabIndex = 15;
             this.BTN_Save.Text = "저장";
             this.BTN_Save.UseVisualStyleBackColor = true;
+            this.BTN_Save.Click += new System.EventHandler(this.BTN_Save_Click);
             // 
             // BTN_Add
             // 
@@ -111,17 +116,18 @@
             this.BTN_Add.TabIndex = 14;
             this.BTN_Add.Text = "추가";
             this.BTN_Add.UseVisualStyleBackColor = true;
+            this.BTN_Add.Click += new System.EventHandler(this.BTN_Add_Click);
             // 
-            // label2
+            // lb_Usercount
             // 
-            this.label2.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label2.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label2.Location = new System.Drawing.Point(115, 328);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(42, 20);
-            this.label2.TabIndex = 13;
-            this.label2.Text = "0개";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lb_Usercount.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.lb_Usercount.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.lb_Usercount.Location = new System.Drawing.Point(115, 328);
+            this.lb_Usercount.Name = "lb_Usercount";
+            this.lb_Usercount.Size = new System.Drawing.Size(42, 20);
+            this.lb_Usercount.TabIndex = 13;
+            this.lb_Usercount.Text = "0개";
+            this.lb_Usercount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label1
             // 
@@ -134,16 +140,17 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.comboBox2);
-            this.groupBox1.Controls.Add(this.comboBox1);
+            this.groupBox1.Controls.Add(this.TXT_PostalCode);
+            this.groupBox1.Controls.Add(this.TXT_Address);
+            this.groupBox1.Controls.Add(this.TXT_Mobile);
             this.groupBox1.Controls.Add(this.label11);
             this.groupBox1.Controls.Add(this.label10);
-            this.groupBox1.Controls.Add(this.TXT_VideoCode);
-            this.groupBox1.Controls.Add(this.TXT_VideoDistributor);
-            this.groupBox1.Controls.Add(this.TXT_VideoSupervision);
-            this.groupBox1.Controls.Add(this.TXT_VideoActor);
-            this.groupBox1.Controls.Add(this.TXT_VideoGenre);
-            this.groupBox1.Controls.Add(this.TXT_VideoTitle);
+            this.groupBox1.Controls.Add(this.TXT_CustomerCode);
+            this.groupBox1.Controls.Add(this.TXT_homePhone);
+            this.groupBox1.Controls.Add(this.TXT_CustomerStatus);
+            this.groupBox1.Controls.Add(this.TXT_Gender);
+            this.groupBox1.Controls.Add(this.TXT_ResidentNumber);
+            this.groupBox1.Controls.Add(this.TXT_CustomerName);
             this.groupBox1.Controls.Add(this.label9);
             this.groupBox1.Controls.Add(this.label8);
             this.groupBox1.Controls.Add(this.label7);
@@ -151,7 +158,6 @@
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.CB_VideoRelease);
             this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(776, 285);
@@ -159,47 +165,86 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "고객 정보";
             // 
-            // TXT_VideoCode
+            // TXT_PostalCode
             // 
-            this.TXT_VideoCode.Location = new System.Drawing.Point(126, 31);
-            this.TXT_VideoCode.Name = "TXT_VideoCode";
-            this.TXT_VideoCode.Size = new System.Drawing.Size(604, 21);
-            this.TXT_VideoCode.TabIndex = 22;
+            this.TXT_PostalCode.Location = new System.Drawing.Point(126, 242);
+            this.TXT_PostalCode.Name = "TXT_PostalCode";
+            this.TXT_PostalCode.Size = new System.Drawing.Size(604, 21);
+            this.TXT_PostalCode.TabIndex = 27;
             // 
-            // TXT_VideoDistributor
+            // TXT_Address
             // 
-            this.TXT_VideoDistributor.Location = new System.Drawing.Point(126, 163);
-            this.TXT_VideoDistributor.Name = "TXT_VideoDistributor";
-            this.TXT_VideoDistributor.Size = new System.Drawing.Size(604, 21);
-            this.TXT_VideoDistributor.TabIndex = 21;
+            this.TXT_Address.Location = new System.Drawing.Point(126, 216);
+            this.TXT_Address.Name = "TXT_Address";
+            this.TXT_Address.Size = new System.Drawing.Size(604, 21);
+            this.TXT_Address.TabIndex = 26;
             // 
-            // TXT_VideoSupervision
+            // TXT_Mobile
             // 
-            this.TXT_VideoSupervision.Location = new System.Drawing.Point(126, 136);
-            this.TXT_VideoSupervision.Name = "TXT_VideoSupervision";
-            this.TXT_VideoSupervision.Size = new System.Drawing.Size(604, 21);
-            this.TXT_VideoSupervision.TabIndex = 20;
+            this.TXT_Mobile.Location = new System.Drawing.Point(126, 190);
+            this.TXT_Mobile.Name = "TXT_Mobile";
+            this.TXT_Mobile.Size = new System.Drawing.Size(604, 21);
+            this.TXT_Mobile.TabIndex = 25;
             // 
-            // TXT_VideoActor
+            // label11
             // 
-            this.TXT_VideoActor.Location = new System.Drawing.Point(126, 109);
-            this.TXT_VideoActor.Name = "TXT_VideoActor";
-            this.TXT_VideoActor.Size = new System.Drawing.Size(604, 21);
-            this.TXT_VideoActor.TabIndex = 19;
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(79, 219);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(41, 12);
+            this.label11.TabIndex = 24;
+            this.label11.Text = "주소 : ";
             // 
-            // TXT_VideoGenre
+            // label10
             // 
-            this.TXT_VideoGenre.Location = new System.Drawing.Point(126, 82);
-            this.TXT_VideoGenre.Name = "TXT_VideoGenre";
-            this.TXT_VideoGenre.Size = new System.Drawing.Size(604, 21);
-            this.TXT_VideoGenre.TabIndex = 18;
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(55, 245);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(65, 12);
+            this.label10.TabIndex = 23;
+            this.label10.Text = "우편번호 : ";
             // 
-            // TXT_VideoTitle
+            // TXT_CustomerCode
             // 
-            this.TXT_VideoTitle.Location = new System.Drawing.Point(126, 57);
-            this.TXT_VideoTitle.Name = "TXT_VideoTitle";
-            this.TXT_VideoTitle.Size = new System.Drawing.Size(604, 21);
-            this.TXT_VideoTitle.TabIndex = 17;
+            this.TXT_CustomerCode.Location = new System.Drawing.Point(126, 31);
+            this.TXT_CustomerCode.Name = "TXT_CustomerCode";
+            this.TXT_CustomerCode.Size = new System.Drawing.Size(604, 21);
+            this.TXT_CustomerCode.TabIndex = 22;
+            // 
+            // TXT_homePhone
+            // 
+            this.TXT_homePhone.Location = new System.Drawing.Point(126, 163);
+            this.TXT_homePhone.Name = "TXT_homePhone";
+            this.TXT_homePhone.Size = new System.Drawing.Size(604, 21);
+            this.TXT_homePhone.TabIndex = 21;
+            // 
+            // TXT_CustomerStatus
+            // 
+            this.TXT_CustomerStatus.Location = new System.Drawing.Point(126, 136);
+            this.TXT_CustomerStatus.Name = "TXT_CustomerStatus";
+            this.TXT_CustomerStatus.Size = new System.Drawing.Size(604, 21);
+            this.TXT_CustomerStatus.TabIndex = 20;
+            // 
+            // TXT_Gender
+            // 
+            this.TXT_Gender.Location = new System.Drawing.Point(126, 109);
+            this.TXT_Gender.Name = "TXT_Gender";
+            this.TXT_Gender.Size = new System.Drawing.Size(604, 21);
+            this.TXT_Gender.TabIndex = 19;
+            // 
+            // TXT_ResidentNumber
+            // 
+            this.TXT_ResidentNumber.Location = new System.Drawing.Point(126, 82);
+            this.TXT_ResidentNumber.Name = "TXT_ResidentNumber";
+            this.TXT_ResidentNumber.Size = new System.Drawing.Size(604, 21);
+            this.TXT_ResidentNumber.TabIndex = 18;
+            // 
+            // TXT_CustomerName
+            // 
+            this.TXT_CustomerName.Location = new System.Drawing.Point(126, 57);
+            this.TXT_CustomerName.Name = "TXT_CustomerName";
+            this.TXT_CustomerName.Size = new System.Drawing.Size(604, 21);
+            this.TXT_CustomerName.TabIndex = 17;
             // 
             // label9
             // 
@@ -264,18 +309,10 @@
             this.label3.TabIndex = 10;
             this.label3.Text = "고객코드 : ";
             // 
-            // CB_VideoRelease
+            // DGV_User
             // 
-            this.CB_VideoRelease.FormattingEnabled = true;
-            this.CB_VideoRelease.Location = new System.Drawing.Point(126, 190);
-            this.CB_VideoRelease.Name = "CB_VideoRelease";
-            this.CB_VideoRelease.Size = new System.Drawing.Size(604, 20);
-            this.CB_VideoRelease.TabIndex = 1;
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.DGV_User.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGV_User.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.VideoCode,
             this.VideoGenre,
             this.VideoTitle,
@@ -283,86 +320,68 @@
             this.VideoSupervision,
             this.VideoDistributor,
             this.VideoRelease,
-            this.Column1});
-            this.dataGridView1.Location = new System.Drawing.Point(12, 355);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowTemplate.Height = 23;
-            this.dataGridView1.Size = new System.Drawing.Size(776, 276);
-            this.dataGridView1.TabIndex = 10;
+            this.Column1,
+            this.우편번호});
+            this.DGV_User.Location = new System.Drawing.Point(12, 355);
+            this.DGV_User.Name = "DGV_User";
+            this.DGV_User.RowTemplate.Height = 23;
+            this.DGV_User.Size = new System.Drawing.Size(776, 276);
+            this.DGV_User.TabIndex = 10;
+            this.DGV_User.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_User_CellClick);
             // 
             // VideoCode
             // 
+            this.VideoCode.DataPropertyName = "CustomerCode";
             this.VideoCode.HeaderText = "코드";
             this.VideoCode.Name = "VideoCode";
             // 
             // VideoGenre
             // 
+            this.VideoGenre.DataPropertyName = "CustomerName";
             this.VideoGenre.HeaderText = "성명";
             this.VideoGenre.Name = "VideoGenre";
             // 
             // VideoTitle
             // 
+            this.VideoTitle.DataPropertyName = "ResidentNumber";
             this.VideoTitle.HeaderText = "주민번호";
             this.VideoTitle.Name = "VideoTitle";
             // 
             // VideoActor
             // 
+            this.VideoActor.DataPropertyName = "CustomerStatus";
             this.VideoActor.HeaderText = "신분";
             this.VideoActor.Name = "VideoActor";
             // 
             // VideoSupervision
             // 
+            this.VideoSupervision.DataPropertyName = "Gender";
             this.VideoSupervision.HeaderText = "성별";
             this.VideoSupervision.Name = "VideoSupervision";
             // 
             // VideoDistributor
             // 
+            this.VideoDistributor.DataPropertyName = "Phone";
             this.VideoDistributor.HeaderText = "연락처";
             this.VideoDistributor.Name = "VideoDistributor";
             // 
             // VideoRelease
             // 
+            this.VideoRelease.DataPropertyName = "Mobile";
             this.VideoRelease.HeaderText = "휴대폰";
             this.VideoRelease.Name = "VideoRelease";
             // 
             // Column1
             // 
+            this.Column1.DataPropertyName = "Address";
             this.Column1.HeaderText = "주소";
             this.Column1.Name = "Column1";
             // 
-            // label10
+            // 우편번호
             // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(55, 245);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(65, 12);
-            this.label10.TabIndex = 23;
-            this.label10.Text = "우편번호 : ";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(79, 219);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(41, 12);
-            this.label11.TabIndex = 24;
-            this.label11.Text = "주소 : ";
-            // 
-            // comboBox1
-            // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(126, 216);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(604, 20);
-            this.comboBox1.TabIndex = 25;
-            // 
-            // comboBox2
-            // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(126, 242);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(604, 20);
-            this.comboBox2.TabIndex = 26;
+            this.우편번호.DataPropertyName = "PostalCode";
+            this.우편번호.HeaderText = "우편번호";
+            this.우편번호.Name = "우편번호";
             // 
             // Video_User
             // 
@@ -374,15 +393,16 @@
             this.Controls.Add(this.BTN_Delete);
             this.Controls.Add(this.BTN_Save);
             this.Controls.Add(this.BTN_Add);
-            this.Controls.Add(this.label2);
+            this.Controls.Add(this.lb_Usercount);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.DGV_User);
             this.Name = "Video_User";
             this.Text = "Video_User";
+            this.Load += new System.EventHandler(this.Video_User_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGV_User)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -395,19 +415,17 @@
         private System.Windows.Forms.Button BTN_Delete;
         private System.Windows.Forms.Button BTN_Save;
         private System.Windows.Forms.Button BTN_Add;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lb_Usercount;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.ComboBox comboBox2;
-        private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.TextBox TXT_VideoCode;
-        private System.Windows.Forms.TextBox TXT_VideoDistributor;
-        private System.Windows.Forms.TextBox TXT_VideoSupervision;
-        private System.Windows.Forms.TextBox TXT_VideoActor;
-        private System.Windows.Forms.TextBox TXT_VideoGenre;
-        private System.Windows.Forms.TextBox TXT_VideoTitle;
+        private System.Windows.Forms.TextBox TXT_CustomerCode;
+        private System.Windows.Forms.TextBox TXT_homePhone;
+        private System.Windows.Forms.TextBox TXT_CustomerStatus;
+        private System.Windows.Forms.TextBox TXT_Gender;
+        private System.Windows.Forms.TextBox TXT_ResidentNumber;
+        private System.Windows.Forms.TextBox TXT_CustomerName;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label7;
@@ -415,8 +433,7 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.ComboBox CB_VideoRelease;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView DGV_User;
         private System.Windows.Forms.DataGridViewTextBoxColumn VideoCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn VideoGenre;
         private System.Windows.Forms.DataGridViewTextBoxColumn VideoTitle;
@@ -425,5 +442,9 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn VideoDistributor;
         private System.Windows.Forms.DataGridViewTextBoxColumn VideoRelease;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn 우편번호;
+        private System.Windows.Forms.TextBox TXT_PostalCode;
+        private System.Windows.Forms.TextBox TXT_Address;
+        private System.Windows.Forms.TextBox TXT_Mobile;
     }
 }

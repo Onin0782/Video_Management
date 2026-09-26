@@ -52,7 +52,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lb_Videocount = new System.Windows.Forms.Label();
             this.BTN_Add = new System.Windows.Forms.Button();
             this.BTN_Update = new System.Windows.Forms.Button();
             this.BTN_Delete = new System.Windows.Forms.Button();
@@ -274,16 +274,16 @@
             this.label1.TabIndex = 3;
             this.label1.Text = "전체 비디오 수 : ";
             // 
-            // label2
+            // lb_Videocount
             // 
-            this.label2.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label2.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label2.Location = new System.Drawing.Point(115, 282);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(42, 20);
-            this.label2.TabIndex = 4;
-            this.label2.Text = "0개";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lb_Videocount.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.lb_Videocount.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.lb_Videocount.Location = new System.Drawing.Point(115, 282);
+            this.lb_Videocount.Name = "lb_Videocount";
+            this.lb_Videocount.Size = new System.Drawing.Size(42, 20);
+            this.lb_Videocount.TabIndex = 4;
+            this.lb_Videocount.Text = "0개";
+            this.lb_Videocount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // BTN_Add
             // 
@@ -345,7 +345,7 @@
             this.Controls.Add(this.BTN_Delete);
             this.Controls.Add(this.BTN_Update);
             this.Controls.Add(this.BTN_Add);
-            this.Controls.Add(this.label2);
+            this.Controls.Add(this.lb_Videocount);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.dataGridView1);
@@ -372,7 +372,7 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lb_Videocount;
         private System.Windows.Forms.Button BTN_Add;
         private System.Windows.Forms.Button BTN_Update;
         private System.Windows.Forms.Button BTN_Delete;
