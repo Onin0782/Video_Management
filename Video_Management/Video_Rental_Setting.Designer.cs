@@ -51,6 +51,7 @@
             this.TXT_OldLateFee = new System.Windows.Forms.TextBox();
             this.TXT_OldRentalFee = new System.Windows.Forms.TextBox();
             this.TXT_OldRentalDays = new System.Windows.Forms.TextBox();
+            this.BTN_Update = new System.Windows.Forms.Button();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.SuspendLayout();
@@ -269,11 +270,21 @@
             this.TXT_OldRentalDays.Size = new System.Drawing.Size(100, 21);
             this.TXT_OldRentalDays.TabIndex = 12;
             // 
+            // BTN_Update
+            // 
+            this.BTN_Update.Location = new System.Drawing.Point(12, 220);
+            this.BTN_Update.Name = "BTN_Update";
+            this.BTN_Update.Size = new System.Drawing.Size(472, 23);
+            this.BTN_Update.TabIndex = 3;
+            this.BTN_Update.Text = "수정";
+            this.BTN_Update.UseVisualStyleBackColor = true;
+            // 
             // Video_Rental_Setting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(498, 232);
+            this.ClientSize = new System.Drawing.Size(498, 250);
+            this.Controls.Add(this.BTN_Update);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
             this.Name = "Video_Rental_Setting";
@@ -311,5 +322,6 @@
         private System.Windows.Forms.TextBox TXT_OldLateFee;
         private System.Windows.Forms.TextBox TXT_OldRentalFee;
         private System.Windows.Forms.TextBox TXT_OldRentalDays;
+        private System.Windows.Forms.Button BTN_Update;
     }
 }
