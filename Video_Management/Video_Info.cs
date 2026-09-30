@@ -1,12 +1,21 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Video_Management
 {
     public partial class Video_Info : Form
     {
+        // =====================================================
+        // DB 연결 문자열
+        // DB.cs 사용 안 함
+        // =====================================================
+        private string connectionString =
+            @"Server=Localhost;Database=VideoRentalDB;Integrated Security=True;TrustServerCertificate=True;";
+
+
         public Video_Info()
         {
             InitializeComponent();
@@ -16,9 +25,11 @@ namespace Video_Management
         // =====================================================
         // 폼 로드
         // =====================================================
-        private void Video_Info_Load(object sender, EventArgs e)
+        private async void Video_Info_Load(
+            object sender,
+            EventArgs e)
         {
-            LoadVideo();
+            await LoadVideoAsync();
         }
 
 
@@ -26,17 +37,83 @@ namespace Video_Management
         // 비디오 전체 조회
         // usp_Video_SelectAll
         // =====================================================
-        private void LoadVideo()
+        private async Task LoadVideoAsync()
         {
             try
             {
                 DataTable table =
-                    DB.GetTable(
-                        "usp_Video_SelectAll"
-                    );
+                    new DataTable();
 
 
-                dataGridView1.AutoGenerateColumns = false;
+                using (SqlConnection conn =
+                    new SqlConnection(connectionString))
+                {
+                    using (SqlCommand cmd =
+                        new SqlCommand(
+                            "usp_Video_SelectAll",
+                            conn))
+                    {
+                        cmd.CommandType =
+                            CommandType.StoredProcedure;
+
+
+                        // 비동기 DB 연결
+                        await conn.OpenAsync();
+
+
+                        // 비동기 SELECT
+                        using (SqlDataReader reader =
+                            await cmd.ExecuteReaderAsync())
+                        {
+                            // =================================
+                            // DataTable 컬럼 생성
+                            // =================================
+                            for (int i = 0;
+                                i < reader.FieldCount;
+                                i++)
+                            {
+                                table.Columns.Add(
+                                    reader.GetName(i),
+                                    reader.GetFieldType(i)
+                                );
+                            }
+
+
+                            // =================================
+                            // 데이터를 비동기로 한 행씩 읽음
+                            // =================================
+                            while (await reader.ReadAsync())
+                            {
+                                DataRow row =
+                                    table.NewRow();
+
+
+                                for (int i = 0;
+                                    i < reader.FieldCount;
+                                    i++)
+                                {
+                                    if (reader.IsDBNull(i))
+                                    {
+                                        row[i] =
+                                            DBNull.Value;
+                                    }
+                                    else
+                                    {
+                                        row[i] =
+                                            reader.GetValue(i);
+                                    }
+                                }
+
+
+                                table.Rows.Add(row);
+                            }
+                        }
+                    }
+                }
+
+
+                dataGridView1.AutoGenerateColumns =
+                    false;
 
 
                 dataGridView1.DataSource =
@@ -57,7 +134,7 @@ namespace Video_Management
 
 
         // =====================================================
-        // 입력창 초기화
+        // 입력 초기화
         // =====================================================
         private void ClearInput()
         {
@@ -70,7 +147,6 @@ namespace Video_Management
             TXT_ReleaseDate.Clear();
 
 
-            // 다시 비디오 코드 입력 가능
             TXT_VideoCode.ReadOnly =
                 false;
         }
@@ -124,7 +200,8 @@ namespace Video_Management
 
 
             object releaseValue =
-                row.Cells["VideoRelease"].Value;
+                row.Cells["VideoRelease"]
+                .Value;
 
 
             if (releaseValue != null &&
@@ -147,7 +224,7 @@ namespace Video_Management
             }
 
 
-            // PK 수정 금지
+            // PK는 수정 못하게
             TXT_VideoCode.ReadOnly =
                 true;
         }
@@ -157,7 +234,7 @@ namespace Video_Management
         // 비디오 추가
         // usp_Video_Insert
         // =====================================================
-        private void BTN_Add_Click(
+        private async void BTN_Add_Click(
             object sender,
             EventArgs e)
         {
@@ -181,12 +258,12 @@ namespace Video_Management
 
 
             if (!DateTime.TryParse(
-                TXT_ReleaseDate.Text,
+                TXT_ReleaseDate.Text.Trim(),
                 out releaseDate))
             {
                 MessageBox.Show(
                     "출시일을 올바르게 입력해주세요.\n" +
-                    "예: 2026-09-26"
+                    "예: 2026-09-30"
                 );
 
                 return;
@@ -195,71 +272,85 @@ namespace Video_Management
 
             try
             {
-                DB.Execute(
-                    "usp_Video_Insert",
+                BTN_Add.Enabled =
+                    false;
 
-                    new SqlParameter(
-                        "@VideoCode",
-                        SqlDbType.VarChar,
-                        20)
-                    {
-                        Value =
-                            TXT_VideoCode.Text.Trim()
-                    },
 
-                    new SqlParameter(
-                        "@VideoTitle",
-                        SqlDbType.NVarChar,
-                        100)
+                using (SqlConnection conn =
+                    new SqlConnection(connectionString))
+                {
+                    using (SqlCommand cmd =
+                        new SqlCommand(
+                            "usp_Video_Insert",
+                            conn))
                     {
-                        Value =
-                            TXT_VideoTitle.Text.Trim()
-                    },
+                        cmd.CommandType =
+                            CommandType.StoredProcedure;
 
-                    new SqlParameter(
-                        "@VideoGenre",
-                        SqlDbType.NVarChar,
-                        50)
-                    {
-                        Value =
-                            TXT_VideoGenre.Text.Trim()
-                    },
 
-                    new SqlParameter(
-                        "@MainActor",
-                        SqlDbType.NVarChar,
-                        100)
-                    {
-                        Value =
-                            TXT_MainActor.Text.Trim()
-                    },
+                        cmd.Parameters.Add(
+                            "@VideoCode",
+                            SqlDbType.VarChar,
+                            20
+                        ).Value =
+                            TXT_VideoCode.Text.Trim();
 
-                    new SqlParameter(
-                        "@Director",
-                        SqlDbType.NVarChar,
-                        100)
-                    {
-                        Value =
-                            TXT_Director.Text.Trim()
-                    },
 
-                    new SqlParameter(
-                        "@Production",
-                        SqlDbType.NVarChar,
-                        100)
-                    {
-                        Value =
-                            TXT_Production.Text.Trim()
-                    },
+                        cmd.Parameters.Add(
+                            "@VideoTitle",
+                            SqlDbType.NVarChar,
+                            100
+                        ).Value =
+                            TXT_VideoTitle.Text.Trim();
 
-                    new SqlParameter(
-                        "@ReleaseDate",
-                        SqlDbType.Date)
-                    {
-                        Value =
-                            releaseDate.Date
+
+                        cmd.Parameters.Add(
+                            "@VideoGenre",
+                            SqlDbType.NVarChar,
+                            50
+                        ).Value =
+                            TXT_VideoGenre.Text.Trim();
+
+
+                        cmd.Parameters.Add(
+                            "@MainActor",
+                            SqlDbType.NVarChar,
+                            100
+                        ).Value =
+                            TXT_MainActor.Text.Trim();
+
+
+                        cmd.Parameters.Add(
+                            "@Director",
+                            SqlDbType.NVarChar,
+                            100
+                        ).Value =
+                            TXT_Director.Text.Trim();
+
+
+                        cmd.Parameters.Add(
+                            "@Production",
+                            SqlDbType.NVarChar,
+                            100
+                        ).Value =
+                            TXT_Production.Text.Trim();
+
+
+                        cmd.Parameters.Add(
+                            "@ReleaseDate",
+                            SqlDbType.Date
+                        ).Value =
+                            releaseDate.Date;
+
+
+                        // 비동기 연결
+                        await conn.OpenAsync();
+
+
+                        // 비동기 INSERT
+                        await cmd.ExecuteNonQueryAsync();
                     }
-                );
+                }
 
 
                 MessageBox.Show(
@@ -267,7 +358,10 @@ namespace Video_Management
                 );
 
 
-                LoadVideo();
+                // 목록도 비동기로 다시 조회
+                await LoadVideoAsync();
+
+
                 ClearInput();
             }
             catch (Exception ex)
@@ -277,16 +371,19 @@ namespace Video_Management
                     ex.Message
                 );
             }
+            finally
+            {
+                BTN_Add.Enabled =
+                    true;
+            }
         }
 
 
         // =====================================================
         // 비디오 수정
         // usp_Video_Update
-        //
-        // Designer에 BTN_Update_Click으로 연결되어 있음
         // =====================================================
-        private void BTN_Update_Click(
+        private async void BTN_Update_Click(
             object sender,
             EventArgs e)
         {
@@ -300,11 +397,26 @@ namespace Video_Management
             }
 
 
+            if (TXT_VideoTitle.Text.Trim() == "" ||
+                TXT_VideoGenre.Text.Trim() == "" ||
+                TXT_MainActor.Text.Trim() == "" ||
+                TXT_Director.Text.Trim() == "" ||
+                TXT_Production.Text.Trim() == "" ||
+                TXT_ReleaseDate.Text.Trim() == "")
+            {
+                MessageBox.Show(
+                    "모든 항목을 입력해주세요."
+                );
+
+                return;
+            }
+
+
             DateTime releaseDate;
 
 
             if (!DateTime.TryParse(
-                TXT_ReleaseDate.Text,
+                TXT_ReleaseDate.Text.Trim(),
                 out releaseDate))
             {
                 MessageBox.Show(
@@ -317,71 +429,84 @@ namespace Video_Management
 
             try
             {
-                DB.Execute(
-                    "usp_Video_Update",
+                BTN_Update.Enabled =
+                    false;
 
-                    new SqlParameter(
-                        "@VideoCode",
-                        SqlDbType.VarChar,
-                        20)
-                    {
-                        Value =
-                            TXT_VideoCode.Text.Trim()
-                    },
 
-                    new SqlParameter(
-                        "@VideoTitle",
-                        SqlDbType.NVarChar,
-                        100)
+                using (SqlConnection conn =
+                    new SqlConnection(connectionString))
+                {
+                    using (SqlCommand cmd =
+                        new SqlCommand(
+                            "usp_Video_Update",
+                            conn))
                     {
-                        Value =
-                            TXT_VideoTitle.Text.Trim()
-                    },
+                        cmd.CommandType =
+                            CommandType.StoredProcedure;
 
-                    new SqlParameter(
-                        "@VideoGenre",
-                        SqlDbType.NVarChar,
-                        50)
-                    {
-                        Value =
-                            TXT_VideoGenre.Text.Trim()
-                    },
 
-                    new SqlParameter(
-                        "@MainActor",
-                        SqlDbType.NVarChar,
-                        100)
-                    {
-                        Value =
-                            TXT_MainActor.Text.Trim()
-                    },
+                        cmd.Parameters.Add(
+                            "@VideoCode",
+                            SqlDbType.VarChar,
+                            20
+                        ).Value =
+                            TXT_VideoCode.Text.Trim();
 
-                    new SqlParameter(
-                        "@Director",
-                        SqlDbType.NVarChar,
-                        100)
-                    {
-                        Value =
-                            TXT_Director.Text.Trim()
-                    },
 
-                    new SqlParameter(
-                        "@Production",
-                        SqlDbType.NVarChar,
-                        100)
-                    {
-                        Value =
-                            TXT_Production.Text.Trim()
-                    },
+                        cmd.Parameters.Add(
+                            "@VideoTitle",
+                            SqlDbType.NVarChar,
+                            100
+                        ).Value =
+                            TXT_VideoTitle.Text.Trim();
 
-                    new SqlParameter(
-                        "@ReleaseDate",
-                        SqlDbType.Date)
-                    {
-                        Value =
-                            releaseDate.Date
+
+                        cmd.Parameters.Add(
+                            "@VideoGenre",
+                            SqlDbType.NVarChar,
+                            50
+                        ).Value =
+                            TXT_VideoGenre.Text.Trim();
+
+
+                        cmd.Parameters.Add(
+                            "@MainActor",
+                            SqlDbType.NVarChar,
+                            100
+                        ).Value =
+                            TXT_MainActor.Text.Trim();
+
+
+                        cmd.Parameters.Add(
+                            "@Director",
+                            SqlDbType.NVarChar,
+                            100
+                        ).Value =
+                            TXT_Director.Text.Trim();
+
+
+                        cmd.Parameters.Add(
+                            "@Production",
+                            SqlDbType.NVarChar,
+                            100
+                        ).Value =
+                            TXT_Production.Text.Trim();
+
+
+                        cmd.Parameters.Add(
+                            "@ReleaseDate",
+                            SqlDbType.Date
+                        ).Value =
+                            releaseDate.Date;
+
+
+                        await conn.OpenAsync();
+
+
+                        // 비동기 UPDATE
+                        await cmd.ExecuteNonQueryAsync();
                     }
-                );
+                }
 
 
                 MessageBox.Show(
@@ -389,7 +514,9 @@ namespace Video_Management
                 );
 
 
-                LoadVideo();
+                await LoadVideoAsync();
+
+
                 ClearInput();
             }
             catch (Exception ex)
@@ -399,6 +526,11 @@ namespace Video_Management
                     ex.Message
                 );
             }
+            finally
+            {
+                BTN_Update.Enabled =
+                    true;
+            }
         }
 
 
@@ -406,7 +538,7 @@ namespace Video_Management
         // 비디오 삭제
         // usp_Video_Delete
         // =====================================================
-        private void BTN_Delete_Click(
+        private async void BTN_Delete_Click(
             object sender,
             EventArgs e)
         {
@@ -437,18 +569,38 @@ namespace Video_Management
 
             try
             {
-                DB.Execute(
-                    "usp_Video_Delete",
+                BTN_Delete.Enabled =
+                    false;
 
-                    new SqlParameter(
-                        "@VideoCode",
-                        SqlDbType.VarChar,
-                        20)
+
+                using (SqlConnection conn =
+                    new SqlConnection(connectionString))
+                {
+                    using (SqlCommand cmd =
+                        new SqlCommand(
+                            "usp_Video_Delete",
+                            conn))
                     {
-                        Value =
-                            TXT_VideoCode.Text.Trim()
+                        cmd.CommandType =
+                            CommandType.StoredProcedure;
+
+
+                        cmd.Parameters.Add(
+                            "@VideoCode",
+                            SqlDbType.VarChar,
+                            20
+                        ).Value =
+                            TXT_VideoCode.Text.Trim();
+
+
+                        // 비동기 연결
+                        await conn.OpenAsync();
+
+
+                        // 비동기 DELETE
+                        await cmd.ExecuteNonQueryAsync();
                     }
-                );
+                }
 
 
                 MessageBox.Show(
@@ -456,15 +608,22 @@ namespace Video_Management
                 );
 
 
-                LoadVideo();
+                await LoadVideoAsync();
+
+
                 ClearInput();
             }
-            catch (Exception ex)
+            catch (SqlException ex)
             {
                 MessageBox.Show(
                     "비디오 삭제 오류\n\n" +
                     ex.Message
                 );
+            }
+            finally
+            {
+                BTN_Delete.Enabled =
+                    true;
             }
         }
 
